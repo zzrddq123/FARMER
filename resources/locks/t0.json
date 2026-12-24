@@ -1,0 +1,292 @@
+{
+  "aliases": {
+    "foldseek/pdb_seq.0": "foldseek/pdb",
+    "foldseek/pdb_seq.lookup": "foldseek/pdb.lookup",
+    "foldseek/pdb_seq.source": "foldseek/pdb.source",
+    "foldseek/pdb_seq_ca.0": "foldseek/pdb_ca",
+    "foldseek/pdb_seq_h.0": "foldseek/pdb_h",
+    "foldseek/pdb_seq_mapping": "foldseek/pdb_mapping",
+    "foldseek/pdb_seq_ss.0": "foldseek/pdb_ss",
+    "foldseek/pdb_seq_taxonomy": "foldseek/pdb_taxonomy"
+  },
+  "files": {
+    "annotations/t0_annotations_v4_swissprot_full_go.sqlite3": {
+      "bytes": 5953576960,
+      "sha256": "fced96ee828cfca4807357626c38eb80f2bfdc2ab76db71ca82f0891d119d0cb"
+    },
+    "blast/swissprot_2025_03_full.pdb": {
+      "bytes": 11780096,
+      "sha256": "d1cdb4b9ede40590ec212aa43cbf4d9ead606a6a0ad8c342ac2f10ad462078d2"
+    },
+    "blast/swissprot_2025_03_full.phd": {
+      "bytes": 10066862,
+      "sha256": "f91342c7e1fdda259c7327e8e3fce55d25914942573f5548caef26a59361c92d"
+    },
+    "blast/swissprot_2025_03_full.phi": {
+      "bytes": 229070,
+      "sha256": "fa6eb43d4ae751d2b700f95b2e367426ad4ddb52466f672e03069d20815c8d40"
+    },
+    "blast/swissprot_2025_03_full.phr": {
+      "bytes": 107357410,
+      "sha256": "df57ab25fd783380ad74c271830c8440968d488fa671fbd7a954fb8f3c0eee9e"
+    },
+    "blast/swissprot_2025_03_full.pin": {
+      "bytes": 4589456,
+      "sha256": "fa493dabc773420856f4928f127d2995dfe76bf5aa2611515a51ece690ade940"
+    },
+    "blast/swissprot_2025_03_full.pjs": {
+      "bytes": 778,
+      "sha256": "c8c6bb9c267f613b3ed417c265acf4fba53fd4b99ee5bfb3d0a832ebcb16e2fd"
+    },
+    "blast/swissprot_2025_03_full.pog": {
+      "bytes": 2294676,
+      "sha256": "5a1df38cf0e86f2dfbbe477f2a61c614eb2d28a3e9dfb56fbbb82339ba1e9acc"
+    },
+    "blast/swissprot_2025_03_full.pos": {
+      "bytes": 8626247,
+      "sha256": "1969819501baf4b60900522038b4f416302e0afbc8c535090e6c6a99b76fec5a"
+    },
+    "blast/swissprot_2025_03_full.pot": {
+      "bytes": 6883940,
+      "sha256": "a3a5208de4aeb10e8b887d10786f9bba5ccbd9afbb440180015851ee5f3be88c"
+    },
+    "blast/swissprot_2025_03_full.psq": {
+      "bytes": 208495787,
+      "sha256": "8386cddb3f1473d1c584be1150e53c56235a1c557d4b0c01d030098b700601fc"
+    },
+    "blast/swissprot_2025_03_full.ptf": {
+      "bytes": 65536,
+      "sha256": "a4846cf83c6cd188b3fc3f9fa4f1f1d3c33692a85065b54dc1e42095af3e7552"
+    },
+    "blast/swissprot_2025_03_full.pto": {
+      "bytes": 2294648,
+      "sha256": "b67a00bcd5055a980818062364b023be6464b148a9d0aaa26022424568eee0e7"
+    },
+    "example/sequence.fasta": {
+      "bytes": 556,
+      "sha256": "33e00881c3bb6376b9c337201e4a1a381f011bb5344d01ab03d75f5fdbf9f145"
+    },
+    "example/structure.pdb": {
+      "bytes": 338523,
+      "sha256": "e5f0d3348beb84f494aa2197fea56a3188ac4bc0c926667ed124ac88a26b49a2"
+    },
+    "foldseek/afdb_swissprot_v5": {
+      "bytes": 195692528,
+      "sha256": "0da39edfab95d326f21d20bc6d1203cbc74ddb6b063367e8a26cbde30f8a282f"
+    },
+    "foldseek/afdb_swissprot_v5.dbtype": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "foldseek/afdb_swissprot_v5.index": {
+      "bytes": 11060758,
+      "sha256": "d56f1d8e11617ba27abff31136889f8d247f16b97922a49169dbd0613f26624e"
+    },
+    "foldseek/afdb_swissprot_v5.lookup": {
+      "bytes": 19564844,
+      "sha256": "73ecc10ec5b8d7ce46ea110bb5c361da9e6ba553c1266a90d69f44d13e1371d7"
+    },
+    "foldseek/afdb_swissprot_v5.source": {
+      "bytes": 15832107,
+      "sha256": "71552223474c66968eba4585bd524a679e3390b2627ff687ef0ef0d2ecceeba5"
+    },
+    "foldseek/afdb_swissprot_v5_ca": {
+      "bytes": 1171958684,
+      "sha256": "a562da456a506ef1f4d8f6078ef5f7e6fd957b7e5969c46d66248588e85abb42"
+    },
+    "foldseek/afdb_swissprot_v5_ca.dbtype": {
+      "bytes": 4,
+      "sha256": "8fc6cb4a9816d75621652de783118eee13112cda196e61d1bde0460f29b26e3e"
+    },
+    "foldseek/afdb_swissprot_v5_ca.index": {
+      "bytes": 11859417,
+      "sha256": "90a42ce8b19416fea02d94355e052928fbf317faa9c0bb3c08e71868f14da85a"
+    },
+    "foldseek/afdb_swissprot_v5_h": {
+      "bytes": 57281028,
+      "sha256": "1b112cc65d69a7bf2fc72e6d70320f40cb8cd152dddd0365928d886462f8cfcd"
+    },
+    "foldseek/afdb_swissprot_v5_h.dbtype": {
+      "bytes": 4,
+      "sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650"
+    },
+    "foldseek/afdb_swissprot_v5_h.index": {
+      "bytes": 10564842,
+      "sha256": "87b24436c64a5b4063c0792ca6a4b1c82eec866831aad4e754fe20c8affa4f85"
+    },
+    "foldseek/afdb_swissprot_v5_ss": {
+      "bytes": 195692528,
+      "sha256": "56cb84850cf08127ef7bbc6650763758e4d5013d136408de5af0f62b56dacb7c"
+    },
+    "foldseek/afdb_swissprot_v5_ss.dbtype": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "foldseek/afdb_swissprot_v5_ss.index": {
+      "bytes": 11060758,
+      "sha256": "d56f1d8e11617ba27abff31136889f8d247f16b97922a49169dbd0613f26624e"
+    },
+    "foldseek/pdb": {
+      "bytes": 73509797,
+      "sha256": "fdcd08940cdf515b3806d8fb118fafd447954b65568f2ac51e102a58a4873a19"
+    },
+    "foldseek/pdb.dbtype": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "foldseek/pdb.index": {
+      "bytes": 6408827,
+      "sha256": "4cd9906f83f6967e93b2a94af6f0007a84aedda034f6e08488741e0db17dc30b"
+    },
+    "foldseek/pdb.lookup": {
+      "bytes": 50332108,
+      "sha256": "91d62f5f28cfb5930de8f03b6a77b6d76b5e46a8249e64992b6afba41efc705a"
+    },
+    "foldseek/pdb.lookup.tsv": {
+      "bytes": 32961106,
+      "sha256": "f2f026f8e0e6a3f18a1f9dfea3b54bf472a0fc8ed75c863de925b25172c7c951"
+    },
+    "foldseek/pdb.md5sum": {
+      "bytes": 1874,
+      "sha256": "56ab24d33bc433f40d977c5da03c96f80069b13e674d0234468783e30d426a47"
+    },
+    "foldseek/pdb.source": {
+      "bytes": 7060447,
+      "sha256": "a83bdefafcfb4cb3389d903100356e55c2c8ee45a26c725360cf13a3059c7ed1"
+    },
+    "foldseek/pdb_ca": {
+      "bytes": 459762391,
+      "sha256": "84042d15219607ed76430d1bf8abc6db3be69f9b1c9dde4ce69f88aa4e506262"
+    },
+    "foldseek/pdb_ca.dbtype": {
+      "bytes": 4,
+      "sha256": "8fc6cb4a9816d75621652de783118eee13112cda196e61d1bde0460f29b26e3e"
+    },
+    "foldseek/pdb_ca.index": {
+      "bytes": 6948603,
+      "sha256": "bfb9cb64856e8286a42f983533b1bf027fe620a3dd0c696f1439e66ad642f1b1"
+    },
+    "foldseek/pdb_clu": {
+      "bytes": 11714518,
+      "sha256": "1690420ad0c3b6cbd4ce10e8827798aef5ff05bb3d78499b8ec5581f353e2b37"
+    },
+    "foldseek/pdb_clu.dbtype": {
+      "bytes": 4,
+      "sha256": "7aa8ca4a02506da9133d8f889678b76f716ce45d02e22fdb7b70a15e56a0eff8"
+    },
+    "foldseek/pdb_clu.index": {
+      "bytes": 5752926,
+      "sha256": "994a761898e5a4cea0af6919ef9620c7e44feb60a4909acd3561074ee1212bfd"
+    },
+    "foldseek/pdb_h": {
+      "bytes": 30678391,
+      "sha256": "74c7d9f96fbe1431836d8ed7a2690080e90f5196151e3bd340c43a05fc8671fb"
+    },
+    "foldseek/pdb_h.dbtype": {
+      "bytes": 4,
+      "sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650"
+    },
+    "foldseek/pdb_h.index": {
+      "bytes": 6257399,
+      "sha256": "dcbf3f5e6071edb675e86d6c9789e5acb3eb6cf9402bf04fb54ce37b6e222530"
+    },
+    "foldseek/pdb_mapping": {
+      "bytes": 20509232,
+      "sha256": "6ebfd8072e1210eb9e674335c0b604290bbfc681138611d84a7e11976fbe0a39"
+    },
+    "foldseek/pdb_seq.1": {
+      "bytes": 343007807,
+      "sha256": "421f1cc9b114079deedec5f58a13e2a6b799852a08352f618cc91d49e3953cf7"
+    },
+    "foldseek/pdb_seq.dbtype": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "foldseek/pdb_seq.index": {
+      "bytes": 32527416,
+      "sha256": "8742e1be18ffb59d8bff1005291e171e25de6130cdc4bd5109bbf9cd6109c2de"
+    },
+    "foldseek/pdb_seq_ca.1": {
+      "bytes": 2094105816,
+      "sha256": "624a27feeee35e64317ad925534546bad7006236a297fe5952149b383f1fc40a"
+    },
+    "foldseek/pdb_seq_ca.dbtype": {
+      "bytes": 4,
+      "sha256": "8fc6cb4a9816d75621652de783118eee13112cda196e61d1bde0460f29b26e3e"
+    },
+    "foldseek/pdb_seq_ca.index": {
+      "bytes": 35035527,
+      "sha256": "45517f39d9078801a20bc70918975e6e7d7ad60122e1e55be97ea6f2c53e07c6"
+    },
+    "foldseek/pdb_seq_h.1": {
+      "bytes": 119439031,
+      "sha256": "01a838a0b36748df3feb191770721ef766c963b1b3ef4595f90561ab6e7c3f38"
+    },
+    "foldseek/pdb_seq_h.dbtype": {
+      "bytes": 4,
+      "sha256": "42f4aeb81c1ef81f771f3de8abca9dcf66901c575530e7672e4b1146474ae650"
+    },
+    "foldseek/pdb_seq_h.index": {
+      "bytes": 31159819,
+      "sha256": "0d8c8ecf38999fbd9205dc4a247f1b84a2f25c5cac42e12ec6500d0697f54974"
+    },
+    "foldseek/pdb_seq_ss.1": {
+      "bytes": 343007807,
+      "sha256": "188475ae430196be698e7c7b6948ab6072cdc7a5a1a98e2b3a0427c676173341"
+    },
+    "foldseek/pdb_seq_ss.dbtype": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "foldseek/pdb_seq_ss.index": {
+      "bytes": 32527416,
+      "sha256": "8742e1be18ffb59d8bff1005291e171e25de6130cdc4bd5109bbf9cd6109c2de"
+    },
+    "foldseek/pdb_ss": {
+      "bytes": 73509797,
+      "sha256": "8e3df38ac21d6907f9de79681a2b9abefb37ca7fd5bae58ddc8e312892b68135"
+    },
+    "foldseek/pdb_ss.dbtype": {
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    "foldseek/pdb_ss.index": {
+      "bytes": 6408827,
+      "sha256": "4cd9906f83f6967e93b2a94af6f0007a84aedda034f6e08488741e0db17dc30b"
+    },
+    "foldseek/pdb_taxonomy": {
+      "bytes": 741255192,
+      "sha256": "8cf7b0c90902861d4a9dd23a67e663dc55d61e39be74326d4953ab116fbf6662"
+    },
+    "plm/esm2.npy": {
+      "bytes": 2937144448,
+      "sha256": "57353ed7a8d48461ad28088bc0178b2b875f914f860de213a2b299661e9c8c37"
+    },
+    "plm/esmc.npy": {
+      "bytes": 2643430016,
+      "sha256": "3779ba8269b4930bbf0f249624988eebee12e205259195658ca4f9d531fa2f68"
+    },
+    "plm/manifest.json": {
+      "bytes": 1067,
+      "sha256": "885bd872bb84d796096dec41cc0e8b030fb8796b72859cf4391a3e4486cc8d7b"
+    },
+    "plm/protrek.npy": {
+      "bytes": 2349715584,
+      "sha256": "6c319823609706ebd3d60561256f88f083d8ada95146ab10935c7fe026335eb2"
+    },
+    "plm/references.json": {
+      "bytes": 72330704,
+      "sha256": "bff469a7be9ac81f63537602e22bf019126c34592b18ec878db60be13b851834"
+    }
+  },
+  "release": {
+    "afdb": "Swiss-Prot v5",
+    "go": "2025-07-22",
+    "goa": "2025-09-04",
+    "pdb100": "250101",
+    "references": 573661,
+    "swissprot": "2025_03"
+  },
+  "schema": "farmer.standard-data.v1",
+  "snapshot": "t0_2025_03"
+}

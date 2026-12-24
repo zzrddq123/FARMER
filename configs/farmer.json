@@ -1,0 +1,57 @@
+{
+  "jev": {
+    "modelId": "typesafe-ai/jev",
+    "apiUrl": "https://ai-gateway.vercel.sh/typesafe/v1/systemone",
+    "apiKey": ""
+  },
+  "report": {
+    "enabled": false,
+    "transport": "responses",
+    "modelId": "gpt-6.1-sol",
+    "apiUrl": "",
+    "apiKey": "",
+    "reasoningEffort": "high"
+  },
+  "rankingOntologyMode": "empty",
+  "donorPolicy": "per_source",
+  "aspects": [
+    "molecular_function",
+    "biological_process",
+    "cellular_component"
+  ],
+  "maxCardsPerBoard": 70,
+  "globalTopPerBatch": 8,
+  "device": "cpu",
+  "retrieval": {
+    "budget": {
+      "sequence": 8,
+      "structure": 8,
+      "plm": 20,
+      "annotations": 16
+    },
+    "threads": 2,
+    "minimum_overlap": 0,
+    "self_hits": "allow_frozen",
+    "segmenters": [
+      "merizo",
+      "chainsaw"
+    ],
+    "require_segmenters": true,
+    "labels": "resources/ontology/go-basic.obo",
+    "annotation_label": "Swiss-Prot 2025_03 / UniProt-GOA 2025-09-04",
+    "paths": {
+      "blastp_bin": "resources/tools/bin/blastp",
+      "blast_db": "resources/databases/blast/swissprot_2025_03_full",
+      "foldseek_bin": "resources/tools/bin/foldseek",
+      "foldseek_swissprot_db": "resources/databases/foldseek/afdb_swissprot_v5",
+      "foldseek_pdb_db": "resources/databases/foldseek/pdb",
+      "merizo_root": "resources/tools/merizo",
+      "merizo_python": "resources/tools/merizo/.venv/bin/python",
+      "chainsaw_root": "resources/tools/chainsaw",
+      "chainsaw_python": "resources/tools/chainsaw/.venv/bin/python",
+      "annotations": "resources/databases/annotations/t0_annotations_v4_swissprot_full_go.sqlite3",
+      "models": "resources/models/plm",
+      "plm_index": "resources/databases/plm"
+    }
+  }
+}

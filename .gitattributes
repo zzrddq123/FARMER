@@ -1,0 +1,3 @@
+* text=auto eol=lf
+resources/ontology/* -text -diff
+assets/3Dmol* -text -diff

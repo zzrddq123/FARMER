@@ -1,0 +1,234 @@
+{
+  "schema": "farmer.observations.v1",
+  "sequence_sha256": "3d9c8c1ff48e6545643a8ae1b3780e9d441faf56616cbfc55cae9bbd5e413f7a",
+  "structure_sha256": "9b2ef072a04b7707198771e689960b833d0e648e5cc8ca9ebf616263e604eaab",
+  "provenance": "Synthetic observations for offline tests only",
+  "sequence_hits": [
+    {
+      "accession": "P00001",
+      "percent_identity": 80,
+      "query_start": 1,
+      "query_end": 5,
+      "bitscore": 65,
+      "query_coverage": 1.0,
+      "subject_coverage": 0.8,
+      "evalue": 1e-08
+    }
+  ],
+  "structure_hits": [
+    {
+      "accession": "P00001",
+      "reference_database": "swissprot",
+      "target": "AF-P00001-F1-model_v5",
+      "scope": "full_length",
+      "query_name": "structure",
+      "rank_within_query": 1,
+      "probability": 0.88,
+      "alignment_tm_score": 0.76,
+      "query_tm_score": 0.75,
+      "target_tm_score": 0.76,
+      "query_coverage": 1,
+      "target_coverage": 0.89
+    }
+  ],
+  "uniprot_annotations": [
+    {
+      "accession": "P00001",
+      "protein_name": "Synthetic donor",
+      "go_terms": [
+        {
+          "id": "GO:0005524",
+          "aspect": "F",
+          "name": "ATP binding",
+          "references": [
+            {
+              "evidence_code": "IDA",
+              "reference_id": "DEMO:1",
+              "direct_transfer_eligible": true
+            }
+          ]
+        },
+        {
+          "id": "GO:0006355",
+          "aspect": "P",
+          "name": "regulation of DNA-templated transcription",
+          "references": [
+            {
+              "evidence_code": "IDA",
+              "reference_id": "DEMO:1",
+              "direct_transfer_eligible": true
+            }
+          ]
+        },
+        {
+          "id": "GO:0005737",
+          "aspect": "C",
+          "name": "cytoplasm",
+          "references": [
+            {
+              "evidence_code": "IDA",
+              "reference_id": "DEMO:1",
+              "direct_transfer_eligible": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "biolm": {
+    "schema": "biolm-evidence.v1",
+    "query_id": "anonymous_query",
+    "sequence_sha256": "3d9c8c1ff48e6545643a8ae1b3780e9d441faf56616cbfc55cae9bbd5e413f7a",
+    "models": [
+      {
+        "model": "esm2",
+        "neighbors": [
+          {
+            "id": "donor:synthetic",
+            "cosine": 0.88,
+            "donor_context": {
+              "canonical_accession": "P00001",
+              "donor_id": "donor:synthetic",
+              "protein_name": "Synthetic donor",
+              "go_evidence": [
+                {
+                  "go_id": "GO:0005524",
+                  "aspect": "F",
+                  "relation": "enables",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                },
+                {
+                  "go_id": "GO:0006355",
+                  "aspect": "P",
+                  "relation": "involved_in",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                },
+                {
+                  "go_id": "GO:0005737",
+                  "aspect": "C",
+                  "relation": "located_in",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                }
+              ],
+              "negative_constraints": []
+            }
+          }
+        ]
+      },
+      {
+        "model": "esmc",
+        "neighbors": [
+          {
+            "id": "donor:synthetic",
+            "cosine": 0.85,
+            "donor_context": {
+              "canonical_accession": "P00001",
+              "donor_id": "donor:synthetic",
+              "protein_name": "Synthetic donor",
+              "go_evidence": [
+                {
+                  "go_id": "GO:0005524",
+                  "aspect": "F",
+                  "relation": "enables",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                },
+                {
+                  "go_id": "GO:0006355",
+                  "aspect": "P",
+                  "relation": "involved_in",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                },
+                {
+                  "go_id": "GO:0005737",
+                  "aspect": "C",
+                  "relation": "located_in",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                }
+              ],
+              "negative_constraints": []
+            }
+          }
+        ]
+      },
+      {
+        "model": "protrek",
+        "neighbors": [
+          {
+            "id": "donor:synthetic",
+            "cosine": 0.84,
+            "donor_context": {
+              "canonical_accession": "P00001",
+              "donor_id": "donor:synthetic",
+              "protein_name": "Synthetic donor",
+              "go_evidence": [
+                {
+                  "go_id": "GO:0005524",
+                  "aspect": "F",
+                  "relation": "enables",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                },
+                {
+                  "go_id": "GO:0006355",
+                  "aspect": "P",
+                  "relation": "involved_in",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                },
+                {
+                  "go_id": "GO:0005737",
+                  "aspect": "C",
+                  "relation": "located_in",
+                  "evidence_code": "IDA",
+                  "reference": "DEMO:1",
+                  "assigned_by": "FARMER"
+                }
+              ],
+              "negative_constraints": []
+            }
+          }
+        ]
+      }
+    ],
+    "candidates": [
+      {
+        "go_id": "GO:0005524",
+        "aspect": "F",
+        "score": 0.88,
+        "source_id": "full_swissprot_retrieval",
+        "evidence_id": "biolm:full-swissprot:GO:0005524"
+      },
+      {
+        "go_id": "GO:0006355",
+        "aspect": "P",
+        "score": 0.88,
+        "source_id": "full_swissprot_retrieval",
+        "evidence_id": "biolm:full-swissprot:GO:0006355"
+      },
+      {
+        "go_id": "GO:0005737",
+        "aspect": "C",
+        "score": 0.88,
+        "source_id": "full_swissprot_retrieval",
+        "evidence_id": "biolm:full-swissprot:GO:0005737"
+      }
+    ],
+    "resource_binding": {
+      "source": "synthetic"
+    }
+  }
+}

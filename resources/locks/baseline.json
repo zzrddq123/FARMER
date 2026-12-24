@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "farmer.self-improvement-baseline.v1",
+  "baselineId": "farmer-baseline",
+  "runtimeBinding": {
+    "modelProvider": "openai-codex",
+    "modelId": "gpt-6.1-sol",
+    "thinkingLevel": "high",
+    "policyPath": "configs/self_improvement/policy.json",
+    "policySha256": "09dd03fd00d4b32d110a41a45824f91d3a41e5b03f6992814e4d065dae8e1977"
+  },
+  "evidenceBindings": [
+    {
+      "path": "resources/locks/references.json",
+      "sha256": "c14c697d14667aa9f5ea4497925ea978281ba6fdb3e65885af2a244bc503dfba"
+    },
+    {
+      "path": "resources/ontology/empty.json",
+      "sha256": "55a9abd13ea77f3da90575cb7fb42acb37a0e6aa56c2e568b36fac69a8ec8f90"
+    },
+    {
+      "path": "resources/ontology/full.json",
+      "sha256": "cd6229e01b354ce9d48701308a23af5f9fb89d4c7cdccd2d4c420dafb52144e9"
+    },
+    {
+      "path": "resources/ontology/go-basic.obo",
+      "sha256": "d9a5670865816dd63dcdd49f76864d3a621990d8bcbb6b758e4cdfbfdb9f2982"
+    },
+    {
+      "path": "scripts/jev_go_level_evaluator.py",
+      "sha256": "ea07ab867b806806c261c6ab4e36c9d360f7c8c935bf02ec1a774f494ee95a0b"
+    },
+    {
+      "path": "scripts/dual_split_evaluator.py",
+      "sha256": "49ff626f8f6fb17a3b5848a9add5a2af67304eb64bc22466b2a796e4ec20982e"
+    },
+    {
+      "path": "scripts/jev_go_level_input_manifest.py",
+      "sha256": "1f0b5e32f54bb97b9611637b97382c84d70a45179248be74d891c1dcbcc98049"
+    },
+    {
+      "path": "scripts/method_research.py",
+      "sha256": "33550fb6ddfeb969b8fe1abb447c83ac3ccfe99c0dc7d7edb09f03808168e231"
+    },
+    {
+      "path": "evaluator/evaluate_candidate.py",
+      "sha256": "9ead37cb3be89fab8e201371ab93e7211494f27625d03d371b03480ef41dd355"
+    },
+    {
+      "path": "evaluator/temporal_contract.py",
+      "sha256": "ebf5329b7112158c059772213754abe6f882d6d92e0e3208341623238dd96949"
+    },
+    {
+      "path": "evaluator/temporal_metrics.py",
+      "sha256": "52b8381f42a372fba585afc3c3b9f87a6a515eb5071544df7b6063b617fea4a1"
+    }
+  ],
+  "canonicalHash": "d4a1a6d46dd96869257db1a417b0444af4976c50ce34857ab66be41f72be0770"
+}

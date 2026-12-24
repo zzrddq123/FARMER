@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "farmer.data-split.v1",
+  "splitId": "development",
+  "training": {
+    "proteinsFile": "training/proteins.json",
+    "goldRoot": "training/gold",
+    "goldAccess": "developer_allowed"
+  },
+  "validation": {
+    "proteinsFile": "validation/proteins.json",
+    "goldRoot": "validation/gold",
+    "goldAccess": "evaluator_only",
+    "evaluationPhase": "during_development"
+  }
+}

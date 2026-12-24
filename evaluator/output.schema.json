@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:farmer:temporal-evaluation:v2",
+  "title": "FARMER temporal evaluation",
+  "$defs": {
+    "numberOrNull": {"type": ["number", "null"]},
+    "metrics16": {
+      "type": "object",
+      "required": [
+        "ontology_mean:Fmax", "ontology_mean:AUPR", "ontology_mean:IA-wFmax", "overall:nSmin",
+        "molecular_function:Fmax", "molecular_function:AUPR", "molecular_function:IA-wFmax", "molecular_function:Smin",
+        "biological_process:Fmax", "biological_process:AUPR", "biological_process:IA-wFmax", "biological_process:Smin",
+        "cellular_component:Fmax", "cellular_component:AUPR", "cellular_component:IA-wFmax", "cellular_component:Smin"
+      ],
+      "properties": {
+        "ontology_mean:Fmax": {"$ref": "#/$defs/numberOrNull"},
+        "ontology_mean:AUPR": {"$ref": "#/$defs/numberOrNull"},
+        "ontology_mean:IA-wFmax": {"$ref": "#/$defs/numberOrNull"},
+        "overall:nSmin": {"$ref": "#/$defs/numberOrNull"},
+        "molecular_function:Fmax": {"$ref": "#/$defs/numberOrNull"},
+        "molecular_function:AUPR": {"$ref": "#/$defs/numberOrNull"},
+        "molecular_function:IA-wFmax": {"$ref": "#/$defs/numberOrNull"},
+        "molecular_function:Smin": {"$ref": "#/$defs/numberOrNull"},
+        "biological_process:Fmax": {"$ref": "#/$defs/numberOrNull"},
+        "biological_process:AUPR": {"$ref": "#/$defs/numberOrNull"},
+        "biological_process:IA-wFmax": {"$ref": "#/$defs/numberOrNull"},
+        "biological_process:Smin": {"$ref": "#/$defs/numberOrNull"},
+        "cellular_component:Fmax": {"$ref": "#/$defs/numberOrNull"},
+        "cellular_component:AUPR": {"$ref": "#/$defs/numberOrNull"},
+        "cellular_component:IA-wFmax": {"$ref": "#/$defs/numberOrNull"},
+        "cellular_component:Smin": {"$ref": "#/$defs/numberOrNull"}
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": ["object", "null"],
+      "required": [
+        "proteinCount", "thresholdPolicy",
+        "Fmax", "FmaxThreshold", "FmaxPrecision", "FmaxRecall", "FmaxCoverage", "AUPR",
+        "IA-wFmax", "IA-wFmaxThreshold", "IA-wFmaxPrecision", "IA-wFmaxRecall", "IA-wFmaxCoverage",
+        "Smin", "SminThreshold", "SminRemainingUncertainty", "SminMisinformation",
+        "nSmin", "nSminThreshold", "nSminRemainingUncertainty", "nSminMisinformation"
+      ],
+      "properties": {
+        "proteinCount": {"type": "integer", "minimum": 0},
+        "thresholdPolicy": {"const": "0.01 increments from 1.00 to 0.01"},
+        "Fmax": {"type": "number"}, "FmaxThreshold": {"type": "number"},
+        "FmaxPrecision": {"type": "number"}, "FmaxRecall": {"type": "number"}, "FmaxCoverage": {"type": "number"},
+        "AUPR": {"type": "number"},
+        "IA-wFmax": {"type": "number"}, "IA-wFmaxThreshold": {"type": "number"},
+        "IA-wFmaxPrecision": {"type": "number"}, "IA-wFmaxRecall": {"type": "number"}, "IA-wFmaxCoverage": {"type": "number"},
+        "Smin": {"type": "number"}, "SminThreshold": {"$ref": "#/$defs/numberOrNull"},
+        "SminRemainingUncertainty": {"type": "number"}, "SminMisinformation": {"type": "number"},
+        "nSmin": {"type": "number"}, "nSminThreshold": {"$ref": "#/$defs/numberOrNull"},
+        "nSminRemainingUncertainty": {"type": "number"}, "nSminMisinformation": {"type": "number"}
+      },
+      "additionalProperties": false
+    },
+    "scopes": {
+      "type": "object",
+      "required": ["overall", "molecular_function", "biological_process", "cellular_component"],
+      "properties": {
+        "overall": {"$ref": "#/$defs/scope"},
+        "molecular_function": {"$ref": "#/$defs/scope"},
+        "biological_process": {"$ref": "#/$defs/scope"},
+        "cellular_component": {"$ref": "#/$defs/scope"}
+      },
+      "additionalProperties": false
+    },
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "hashesByGroup": {
+      "type": "object",
+      "required": ["all"],
+      "properties": {"all": {"$ref": "#/$defs/sha256"}},
+      "additionalProperties": false
+    },
+    "scopeCounts": {
+      "type": "object",
+      "required": ["proteinCount", "positiveProteinCount"],
+      "properties": {
+        "proteinCount": {"type": "integer", "minimum": 0},
+        "positiveProteinCount": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": ["overall", "molecular_function", "biological_process", "cellular_component"],
+      "properties": {
+        "overall": {"$ref": "#/$defs/scopeCounts"},
+        "molecular_function": {"$ref": "#/$defs/scopeCounts"},
+        "biological_process": {"$ref": "#/$defs/scopeCounts"},
+        "cellular_component": {"$ref": "#/$defs/scopeCounts"}
+      },
+      "additionalProperties": false
+    },
+    "executionUnit": {
+      "type": "object",
+      "required": ["aggregationMode", "memberExecutionUnits", "thresholdScope", "predictionSha256", "submittedTargetCount", "counts", "scopes", "metrics16"],
+      "properties": {
+        "aggregationMode": {"const": "group_evaluation"},
+        "memberExecutionUnits": {"const": ["all"]},
+        "thresholdScope": {"const": "execution_unit_x_aspect"},
+        "predictionSha256": {"$ref": "#/$defs/sha256"},
+        "submittedTargetCount": {"type": "integer", "minimum": 0},
+        "counts": {"$ref": "#/$defs/counts"},
+        "scopes": {"$ref": "#/$defs/scopes"},
+        "metrics16": {"$ref": "#/$defs/metrics16"}
+      },
+      "additionalProperties": false
+    },
+    "pooledView": {
+      "type": "object",
+      "required": ["aggregationMode", "membershipId", "memberExecutionUnits", "thresholdScope", "predictionSha256ByGroup", "submittedTargetCount", "counts", "scopes", "metrics16"],
+      "properties": {
+        "aggregationMode": {"const": "pooled_reoptimized"},
+        "membershipId": {"const": "scored_targets"},
+        "memberExecutionUnits": {"const": ["all"]},
+        "thresholdScope": {"const": "pooled_membership_x_aspect"},
+        "predictionSha256ByGroup": {"$ref": "#/$defs/hashesByGroup"},
+        "submittedTargetCount": {"type": "integer", "minimum": 0},
+        "counts": {"$ref": "#/$defs/counts"},
+        "scopes": {"$ref": "#/$defs/scopes"},
+        "metrics16": {"$ref": "#/$defs/metrics16"}
+      },
+      "additionalProperties": false
+    },
+    "aspectBinCounts": {
+      "type": "object",
+      "required": ["positiveCaseCount", "positiveTermCount"],
+      "properties": {
+        "positiveCaseCount": {"type": "integer", "minimum": 0},
+        "positiveTermCount": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "meanScores": {
+      "type": "object",
+      "required": ["Fmax", "AUPR", "IA-wFmax"],
+      "properties": {
+        "Fmax": {"$ref": "#/$defs/numberOrNull"},
+        "AUPR": {"$ref": "#/$defs/numberOrNull"},
+        "IA-wFmax": {"$ref": "#/$defs/numberOrNull"}
+      },
+      "additionalProperties": false
+    },
+    "diagnosticBin": {
+      "type": "object",
+      "required": ["binId", "counts", "lowPower", "scopes", "mean"],
+      "properties": {
+        "binId": {"enum": ["S0", "S1", "S2", "S3", "L0", "L1", "L2"]},
+        "counts": {
+          "type": "object",
+          "required": ["uniqueProteinCount", "positiveProteinAspectCount", "positiveGoldPairCount", "perAspect"],
+          "properties": {
+            "uniqueProteinCount": {"type": "integer", "minimum": 0},
+            "positiveProteinAspectCount": {"type": "integer", "minimum": 0},
+            "positiveGoldPairCount": {"type": "integer", "minimum": 0},
+            "perAspect": {
+              "type": "object",
+              "required": ["molecular_function", "biological_process", "cellular_component"],
+              "properties": {
+                "molecular_function": {"$ref": "#/$defs/aspectBinCounts"},
+                "biological_process": {"$ref": "#/$defs/aspectBinCounts"},
+                "cellular_component": {"$ref": "#/$defs/aspectBinCounts"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "lowPower": {"type": "boolean"},
+        "scopes": {"$ref": "#/$defs/scopes"},
+        "mean": {
+          "type": "object",
+          "required": ["strictOntologyMean", "availableOntologyMean", "allAspectsPresent"],
+          "properties": {
+            "strictOntologyMean": {"$ref": "#/$defs/meanScores"},
+            "availableOntologyMean": {"$ref": "#/$defs/meanScores"},
+            "allAspectsPresent": {"type": "boolean"}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "diagnosticView": {
+      "type": "object",
+      "required": ["role", "predictionSha256ByGroup", "bins"],
+      "properties": {
+        "role": {"const": "post_hoc_diagnostic_not_primary_objective"},
+        "predictionSha256ByGroup": {"$ref": "#/$defs/hashesByGroup"},
+        "bins": {
+          "type": "object",
+          "properties": {
+            "S0": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "S0"}}},
+            "S1": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "S1"}}},
+            "S2": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "S2"}}},
+            "S3": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "S3"}}},
+            "L0": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "L0"}}},
+            "L1": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "L1"}}},
+            "L2": {"$ref": "#/$defs/diagnosticBin", "properties": {"binId": {"const": "L2"}}}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": ["schemaVersion", "suiteId", "ontologyRole", "privateMaterializationHash", "primary", "diagnostics", "canonicalHash"],
+  "properties": {
+    "schemaVersion": {"const": "farmer-temporal-evaluation.v2"},
+    "suiteId": {"const": "farmer-temporal-v1"},
+    "ontologyRole": {"const": "formal_t0_primary"},
+    "privateMaterializationHash": {"$ref": "#/$defs/sha256"},
+    "primary": {
+      "type": "object",
+      "required": ["goldId", "targetIdSubset", "primaryObjectiveEligible", "metric", "allScored", "executionUnits", "combined"],
+      "properties": {
+        "goldId": {"const": "temporal_gold"},
+        "targetIdSubset": {
+          "type": ["array", "null"],
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "primaryObjectiveEligible": {"const": true},
+        "metric": {
+          "type": "object",
+          "required": ["metricId", "value"],
+          "properties": {"metricId": {"const": "ontology_mean_fmax"}, "value": {"type": "number"}},
+          "additionalProperties": false
+        },
+        "allScored": {"$ref": "#/$defs/pooledView"},
+        "executionUnits": {
+          "type": "object",
+          "required": ["all"],
+          "properties": {"all": {"$ref": "#/$defs/executionUnit"}},
+          "additionalProperties": false
+        },
+        "combined": {
+          "type": "object",
+          "required": ["scored_targets"],
+          "properties": {
+            "scored_targets": {
+              "type": "object",
+              "required": ["memberExecutionUnits", "groupEqualMean", "pooledReoptimized"],
+              "properties": {
+                "memberExecutionUnits": {"const": ["all"]},
+                "groupEqualMean": {
+                  "type": "object",
+                  "required": ["status", "reason"],
+                  "properties": {
+                    "status": {"const": "not_applicable"},
+                    "reason": {"const": "single_execution_unit"}
+                  },
+                  "additionalProperties": false
+                },
+                "pooledReoptimized": {"$ref": "#/$defs/pooledView"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "diagnostics": {
+      "type": ["object", "null"],
+      "required": ["i_seq_v1", "i_label_v1"],
+      "properties": {
+        "i_seq_v1": {
+          "$ref": "#/$defs/diagnosticView",
+          "properties": {"bins": {"required": ["S0", "S1", "S2", "S3"], "maxProperties": 4}}
+        },
+        "i_label_v1": {
+          "$ref": "#/$defs/diagnosticView",
+          "properties": {"bins": {"required": ["L0", "L1", "L2"], "maxProperties": 3}}
+        }
+      },
+      "additionalProperties": false
+    },
+    "canonicalHash": {"$ref": "#/$defs/sha256"}
+  },
+  "additionalProperties": false
+}

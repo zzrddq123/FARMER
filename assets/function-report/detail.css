@@ -1,0 +1,56 @@
+
+.plm-evidence .compact-plm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plm-evidence .compact-plm-card{padding:12px 14px;border:1px solid #dce5ea;border-radius:10px;background:#fff;min-width:0}
+.compact-plm-head{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:9px;align-items:start}
+.compact-plm-rank{color:#81919e;font:600 12px ui-monospace,monospace;padding-top:3px}
+.compact-plm-name{font-size:14px;font-weight:650;line-height:1.4;color:#244653;overflow-wrap:anywhere}
+.compact-plm-accession{font-size:12px;line-height:1.5;color:#63808c;text-decoration:none}
+.compact-plm-score{font:700 16px ui-monospace,monospace;color:#317d78;text-align:right;white-space:nowrap}
+.compact-plm-score small{display:block;font:11px system-ui;color:#79918f;margin-bottom:2px}
+.compact-plm-footer{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;margin-top:9px;padding-top:8px;border-top:1px solid #edf1f4;font-size:11px;line-height:1.5}
+.compact-plm-model{padding:2px 6px;background:#edf4f3;color:#3a786b;border-radius:4px}
+.compact-plm-aspect{padding:2px 6px;background:#f1edf8;color:#7c5e9e;border-radius:4px}
+.compact-plm-count{color:#71828e;margin-left:auto;white-space:nowrap}
+.compact-plm-more{margin-top:12px}.compact-plm-more>summary{cursor:pointer;color:#44667b;font-size:13px;padding:9px 0}
+.compact-plm-subtitle{font-size:13px;color:#71828e;margin:0 0 12px}
+@media(max-width:760px){.plm-evidence .compact-plm-grid{grid-template-columns:1fr}}
+
+.hit-ribbon{padding:16px;background:#fff;border:1px solid #dce3eb;border-radius:10px}
+.hit-ribbon h3{margin:0 0 6px;font-size:18px}.hit-ribbon p{font-size:13px;color:#5c7081;line-height:1.6}
+.hit-ribbon-stage{height:400px;width:100%;position:relative;background:#fff}
+.hit-ribbon-stage canvas{max-width:100%}.hit-ribbon-preview{width:100%;height:100%;object-fit:contain}
+.hit-ribbon-live{position:absolute;inset:0;display:none}
+.hit-ribbon-stage[data-ready=true] .hit-ribbon-preview{visibility:hidden}
+.hit-ribbon-stage[data-ready=true] .hit-ribbon-live{display:block}
+.hit-ribbon-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0;font-size:13px}
+.hit-ribbon-controls button,.hit-ribbon-controls select{padding:7px 12px;border:1px solid #ced8e1;border-radius:6px;background:#f7f9fb;color:#315576}
+.hit-ribbon-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;margin:8px 0}
+.hit-ribbon-legend span:first-child{color:#006ad4}.hit-ribbon-legend span:nth-child(2){color:#e54236}
+
+@media(max-width:700px){.hit-ribbon-stage{height:300px}}
+.sequence-evidence .sequence-alignment-figure{max-height:340px;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.sequence-evidence .sequence-alignment-caption{position:static;top:auto;z-index:auto;background:#fff;padding-bottom:10px}
+.sequence-evidence .sequence-alignment-figure:focus-visible{outline:2px solid #839ab1;outline-offset:3px}
+.hit-ribbon-controls[hidden]{display:none}
+.hit-ribbon h3,.hit-ribbon-meta,.compact-plm-accession{overflow-wrap:anywhere}
+.hit-ribbon-stage .hit-ribbon-live{display:block;visibility:hidden}
+.hit-ribbon-stage[data-ready=true] .hit-ribbon-live{visibility:visible}
+.hit-ribbon-stage[data-ready=true] .hit-preview-unavailable{display:none}
+.hit-ribbon-controls :is(button,select){cursor:pointer}
+.hit-ribbon-legend span:last-child{color:#566a78}
+.hit-ribbon-stage .hit-preview-unavailable{padding:16px;color:#53697c}
+@media(max-width:940px){
+  .structure-evidence .evidence-explorer{grid-template-columns:minmax(0,1fr)}
+  .structure-evidence .hit-selector-column{border-right:0;border-bottom:1px solid var(--line)}
+  .structure-evidence .hit-selector-list{flex:none;max-height:390px;overflow-y:auto}
+  .structure-evidence .evidence-panel-stack>.evidence-visual{padding:14px 0;min-height:0}
+}
+@media(max-width:540px){
+  .hit-ribbon{padding:10px}
+  .structure-evidence .hit-selector-list{scrollbar-gutter:auto}
+  .structure-evidence .hit-selector-card{min-width:0}
+  .structure-evidence .hit-select-button{padding:12px 10px}
+  .structure-evidence .structure-hit-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hit-ribbon-controls,.hit-ribbon-legend{gap:8px}
+  .hit-ribbon-stage{height:250px}
+}

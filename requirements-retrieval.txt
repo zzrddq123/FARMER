@@ -1,0 +1,2 @@
+# For manual matrix search and index construction. Standard installs NumPy in its own PLM workers.
+numpy>=1.26,<3

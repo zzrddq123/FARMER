@@ -1,0 +1,52 @@
+name: Repository badges
+on:
+  watch:
+    types: [started]
+  schedule:
+    - cron: '23 2 * * *'
+  public:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency: repository-badges
+
+jobs:
+  refresh:
+    if: github.repository == 'zzrddq123/FARMER' && (github.event.repository.private || github.event_name != 'watch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
+        with:
+          script: |
+            const repo = context.repo;
+            const { data: project } = await github.rest.repos.get(repo);
+            const path = 'README.md';
+            const branch = project.default_branch;
+            const { data: file } = await github.rest.repos.getContent({ ...repo, path, ref: branch });
+            const original = Buffer.from(file.content, 'base64').toString('utf8');
+            let readme = original;
+            function badge(alt, url) {
+              const pattern = new RegExp('src="https://img[.]shields[.]io/[^"]+" alt="' + alt + '"');
+              if (!pattern.test(readme)) throw new Error('Missing README badge: ' + alt);
+              readme = readme.replace(pattern, 'src="https://img.shields.io/' + url + '" alt="' + alt + '"');
+            }
+            // Shields cannot query private repos. A daily check also catches removed stars.
+            const name = project.full_name;
+            const stars = project.stargazers_count;
+            core.info('GitHub star count: ' + stars);
+            if (project.private) {
+              badge('GitHub Stars', 'badge/stars-' + stars + '-e3af26?logo=github');
+              badge('Commit history', 'badge/Git-history-267477');
+              badge('MIT License', 'badge/license-MIT-7051ae');
+            } else {
+              badge('GitHub Stars', 'github/stars/' + name + '?style=flat&amp;logo=github&amp;color=e3af26');
+              badge('Commit history', 'github/last-commit/' + name + '?color=267477');
+              badge('MIT License', 'github/license/' + name + '?color=7051ae');
+            }
+            if (readme === original) return;
+            await github.rest.repos.createOrUpdateFileContents({
+              ...repo, branch, path, sha: file.sha, message: 'Update repository badges',
+              content: Buffer.from(readme).toString('base64')
+            });

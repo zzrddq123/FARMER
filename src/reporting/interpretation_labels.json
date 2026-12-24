@@ -1,0 +1,7 @@
+{
+  "specific": "Specific function (well supported)",
+  "provisional_specific": "Specific function (tentative)",
+  "broad": "Broad functional role",
+  "family_only": "Family / context clues",
+  "unresolved": "Unresolved function"
+}
