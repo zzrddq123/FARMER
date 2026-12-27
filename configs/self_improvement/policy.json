@@ -1,0 +1,11 @@
+{
+  "metricId": "validation_mean_fmax",
+  "minimumImprovement": 0.0001,
+  "plateauPatience": 2,
+  "maxIterations": 3,
+  "maxStageAttempts": 2,
+  "developmentObjective": "Improve validation mean Fmax using training diagnostics. Work only on evidence aggregation, Jev context construction and ranking. Preserve the frozen data, ontology, model and scoring protocol.",
+  "donorPolicy": "per_source",
+  "maxCardsPerBoard": 70,
+  "globalTopPerBatch": 8
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "biolm-index.v1",
+  "count": 573661,
+  "pooling": "residue-weighted-1022-chunks-l2.v1",
+  "fasta_sha256": "6a9a6c21d0d3f5074a0d6487b6f07e0861d915e6783167b3ff4a73f50f6c7ed4",
+  "model_receipt_sha256": "d61e51a670042d3745f030cc0a4f31f3279396e5a5de7e7523f369306aeac529",
+  "files": {
+    "references.json": "7d7b4dc1a0ea8778f67a892e749d1387f1c39f95af5f37b72a489c4cdd500e63",
+    "esm2.npy": "57353ed7a8d48461ad28088bc0178b2b875f914f860de213a2b299661e9c8c37",
+    "esmc.npy": "3779ba8269b4930bbf0f249624988eebee12e205259195658ca4f9d531fa2f68",
+    "protrek.npy": "6c319823609706ebd3d60561256f88f083d8ada95146ab10935c7fe026335eb2"
+  },
+  "shapes": {
+    "esm2.npy": [
+      573661,
+      1280
+    ],
+    "esmc.npy": [
+      573661,
+      1152
+    ],
+    "protrek.npy": [
+      573661,
+      1024
+    ]
+  },
+  "resource_plane": "full-swissprot-2025_03"
+}

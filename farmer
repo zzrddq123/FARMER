@@ -1,0 +1,76 @@
+#!/bin/sh
+# Keep one entry point for users and the existing scripts for programmatic callers.
+set -eu
+cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+
+usage() {
+    cat <<'EOF'
+Usage: ./farmer COMMAND [OPTIONS]
+
+  setup      Install and verify tools, reference data and model weights
+  check      Check the local retrieval resources
+  predict    Predict GO terms and optionally generate a function report
+  evidence   Build a reusable evidence bundle
+  rank       Rank GO terms from an existing bundle
+  improve    Run self-improvement and check progress
+
+Run ./farmer COMMAND --help for details. Relative paths start at the project root.
+EOF
+}
+
+improve_help() {
+    cat <<'EOF'
+Usage: ./farmer improve prepare --data DIR --out DIR [OPTIONS]
+       ./farmer improve start --profile FILE [--repository-root DIR]
+       ./farmer improve status --campaign-dir DIR
+       ./farmer improve verify --campaign-dir DIR
+
+See docs/self-improvement.md for data preparation and evaluation.
+EOF
+}
+
+tsx=node_modules/.bin/tsx
+require_node_packages() {
+    if [ ! -x "$tsx" ]; then
+        echo "Missing Node dependencies. Run ./farmer setup or npm ci --include=dev." >&2
+        exit 1
+    fi
+}
+
+command=${1:-help}
+if [ "$#" -gt 0 ]; then shift; fi
+help=no
+for arg do
+    case "$arg" in -h|--help) help=yes ;; esac
+done
+
+case "$command" in
+    help|-h|--help) usage ;;
+    setup) exec python3 scripts/setup_standard.py "$@" ;;
+    check) exec python3 python/farmer_config.py --check "$@" ;;
+    evidence) exec python3 python/farmer_evidence.py "$@" ;;
+    predict)
+        if [ "$help" = no ]; then require_node_packages; fi
+        exec python3 scripts/pipeline.py "$@" ;;
+    rank)
+        if [ "$help" = yes ] && [ ! -x "$tsx" ]; then
+            echo "Usage: ./farmer rank --evidence-bundle FILE --output DIR"
+            exit 0
+        fi
+        require_node_packages
+        exec python3 scripts/rank.py "$@" ;;
+    improve)
+        action=${1:-help}
+        if [ "$#" -gt 0 ]; then shift; fi
+        case "$action" in
+            help|-h|--help) improve_help; exit 0 ;;
+            prepare) exec python3 python/rsi_prepare.py "$@" ;;
+            start) task=autonomous-rsi-production-start ;;
+            status|verify) task=autonomous-rsi-"$action" ;;
+            *) improve_help >&2; exit 2 ;;
+        esac
+        if [ "$help" = yes ]; then improve_help; exit 0; fi
+        if [ "$#" -eq 0 ]; then improve_help >&2; exit 2; fi
+        exec ./farmer-agent rsi "$task" "$@" ;;
+    *) echo "Unknown FARMER command: $command" >&2; usage >&2; exit 2 ;;
+esac

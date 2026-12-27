@@ -1,0 +1,39 @@
+{
+  "name": "farmer",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "FARMER protein function prediction and self-improvement",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "predict": "./farmer predict",
+    "evidence": "python3 python/farmer_evidence.py",
+    "setup": "python3 scripts/setup_standard.py",
+    "ontology": "tsx scripts/build_ontology.ts",
+    "rsi": "tsx src/rsi_cli.ts",
+    "rsi:prepare": "python3 python/rsi_prepare.py",
+    "test:rsi": "tsx --test tests/rsi/*.test.ts",
+    "test:ts": "tsx --test src/*.test.ts tests/ranking/*.test.ts tests/reporting/*.test.ts",
+    "test:python": "python3 -m unittest discover -s tests/upstream -p 'test_*.py' -v",
+    "test": "npm run typecheck && npm run test:ts && npm run test:python",
+    "config": "python3 python/farmer_config.py",
+    "pipeline": "python3 scripts/pipeline.py",
+    "test:report-transport": "python3 tests/reporting/transport_smoke.py"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "0.80.10",
+    "typebox": "^1.0.62",
+    "undici": "8.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "esbuild": "0.28.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "license": "MIT"
+}

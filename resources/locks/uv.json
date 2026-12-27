@@ -1,0 +1,7 @@
+{
+  "url": "https://files.pythonhosted.org/packages/1e/fd/432451d732917c49152a291de3ef171aa6b0f1a22d39780fb2c1f085ca4c/uv-0.12.15-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "bytes": 20081404,
+  "sha256": "aee9802f46bae436bd91751bb33ddeb379ef1596b5c19df193219d545d244b60",
+  "member": "uv-0.12.15.data/scripts/uv",
+  "binarySha256": "5d59bc45431db192c0a49a01c517041c3bd8778adb3fbc5195aaa025eec19e23"
+}

@@ -1,0 +1,29 @@
+#!/bin/sh
+# FARMER self-improvement worker launcher.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+command_name=${1:-help}
+if [ "${PI_AUTONOMOUS_RSI_RUNTIME_ACTIVE:-0}" != "1" ] \
+  && [ "${1:-}" = "rsi" ] && [ "${2:-}" = "autonomous-rsi-production-worker" ] \
+  && [ -n "${PI_AUTONOMOUS_RSI_CAMPAIGN:-}" ]; then
+  CAMPAIGN_PARENT=$(CDPATH= cd -- "$(dirname -- "${PI_AUTONOMOUS_RSI_CAMPAIGN}")/.." && pwd)
+  CAMPAIGN_ID=$(basename -- "$CAMPAIGN_PARENT")
+  CAMPAIGN_RUNTIME="$CAMPAIGN_PARENT/workspaces/$CAMPAIGN_ID/framework-runtime"
+  if [ -x "$CAMPAIGN_RUNTIME/farmer-agent" ]; then
+    export PI_AUTONOMOUS_RSI_RUNTIME_ACTIVE=1
+    exec "$CAMPAIGN_RUNTIME/farmer-agent" "$@"
+  fi
+fi
+if [ "$command_name" != "rsi" ]; then
+  echo "Usage: ./farmer-agent rsi --help" >&2
+  exit 2
+fi
+if [ "$command_name" = "rsi" ]; then
+  shift
+  cd "$ROOT"
+  if [ ! -x "$ROOT/node_modules/.bin/tsx" ]; then
+    echo "Node dependencies are missing. Run: npm ci" >&2
+    exit 1
+  fi
+  exec "$ROOT/node_modules/.bin/tsx" "$ROOT/src/rsi_cli.ts" "$@"
+fi

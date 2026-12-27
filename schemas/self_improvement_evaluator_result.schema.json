@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:farmer:self-improvement:evaluator-result:v1",
+  "title": "FARMER self-improvement evaluator result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "metric", "decision", "feedback"],
+  "properties": {
+    "schemaVersion": { "const": "farmer.evaluator-result.v1" },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metricId", "value"],
+      "properties": {
+        "metricId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+        "value": { "type": "number" }
+      }
+    },
+    "decision": { "enum": ["continue", "stop"] },
+    "trainingDiagnostic": {
+      "description": "Required when evaluating training and validation together. References the training-only diagnostics file.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "relativePath", "canonicalHash", "candidateCommit", "dataSplitManifestHash", "targetCount", "rowCount"],
+      "properties": {
+        "schemaVersion": { "const": "farmer.training-diagnostic.v1" },
+        "relativePath": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/|\\\\)\\.\\.(?:/|\\\\|$)).+" },
+        "canonicalHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "candidateCommit": { "description": "Copy FARMER_COMMIT into the diagnostic file and this reference.", "type": "string", "pattern": "^[a-f0-9]{40,64}$" },
+        "dataSplitManifestHash": { "description": "Copy FARMER_DATA_SPLIT_MANIFEST_HASH into the diagnostic file and this reference.", "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "targetCount": { "type": "integer", "minimum": 1 },
+        "rowCount": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "feedback": {
+      "type": "object",
+      "description": "Aggregate feedback only. Keep per-protein results and reference labels out of this object."
+    }
+  }
+}

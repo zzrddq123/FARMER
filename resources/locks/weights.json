@@ -1,0 +1,169 @@
+{
+  "schema": "farmer.standard-weights.v1",
+  "groups": {
+    "esm2": {
+      "directory": "models/esm2_t33_650M_UR50D_t0",
+      "baseUrl": "https://huggingface.co/biohub/esm2_t33_650M_UR50D/resolve/08e4846e537177426273712802403f7ba8261b6c/",
+      "files": {
+        "config.json": {
+          "bytes": 724,
+          "sha256": "539095c22efc52a09d6147074ba4ca119f76a890df5901213b2b55f7d2f96b2b"
+        },
+        "model.safetensors": {
+          "bytes": 2609506392,
+          "sha256": "a08adabb949fa67ad3c14b509d04fd60368b35007b0095e3358f81200c4f4db0"
+        },
+        "special_tokens_map.json": {
+          "bytes": 125,
+          "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+        },
+        "tokenizer_config.json": {
+          "bytes": 95,
+          "sha256": "7e9161ecdb548ec45a41cbc6b24aa4476fdd418461f491c4207baa99419a29ad"
+        },
+        "vocab.txt": {
+          "bytes": 93,
+          "sha256": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03"
+        }
+      }
+    },
+    "esmc": {
+      "directory": "models/esmc-600m-2024-12-t0",
+      "baseUrl": "https://huggingface.co/biohub/esmc-600m-2024-12/resolve/e4d83bc7e10fd55c92e598e545f4a76bf04a6e5c/",
+      "files": {
+        "config.json": {
+          "bytes": 2,
+          "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+        },
+        "data/weights/esmc_600m_2024_12_v0.pth": {
+          "bytes": 2300275866,
+          "sha256": "8ef856e1a237ee3f995442df997a962e70057faadecf38fc0c8561bd3c2f4324"
+        }
+      }
+    },
+    "protrek": {
+      "directory": "models/ProTrek_650M_t0",
+      "baseUrl": "https://huggingface.co/westlake-repl/ProTrek_650M/resolve/f2a9d59f333f191fd9268c0f8faf41a1100937c3/",
+      "files": {
+        "BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext/config.json": {
+          "bytes": 385,
+          "sha256": "56bab767c02bc792897638feb8addc06d483d9c73769a5f554bbabea1f5507a1"
+        },
+        "BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext/tokenizer_config.json": {
+          "bytes": 28,
+          "sha256": "53b6f42b8b8daddbdc6d3532c324187a92b46c1602bd6e8d4ad5a413b4fc90e1"
+        },
+        "BiomedNLP-PubMedBERT-base-uncased-abstract-fulltext/vocab.txt": {
+          "bytes": 226150,
+          "sha256": "79489a52be45e6fa033521e8ce8e4f62aedc0a742ee2aa6fc04667e5b0b1454d"
+        },
+        "ProTrek_650M.pt": {
+          "bytes": 3644110313,
+          "sha256": "578b1e15d1a9468bbdb23731d09e2c2243c1527eb2c99acf10fb3eccf2299052"
+        },
+        "config.json": {
+          "bytes": 53,
+          "sha256": "fc14f7a94b831cde5fc8e405fcce75941b7b78ba7e0f4d94647815ef62c9d40e"
+        },
+        "esm2_t33_650M_UR50D/config.json": {
+          "bytes": 647,
+          "sha256": "890d157378db9e32fecd0327b99421c62227c6b76c33d95b5739b4a9548c6f39"
+        },
+        "esm2_t33_650M_UR50D/special_tokens_map.json": {
+          "bytes": 125,
+          "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+        },
+        "esm2_t33_650M_UR50D/tokenizer_config.json": {
+          "bytes": 40,
+          "sha256": "bfd8a81f4215e59174634eec71eea99aa1841d8692bdf5c60e9ecaa12904fde8"
+        },
+        "esm2_t33_650M_UR50D/vocab.txt": {
+          "bytes": 93,
+          "sha256": "0b82cc0a7c7cf9e567b1e5892d793285b9fbae822c964ca48696f7db44598e03"
+        },
+        "foldseek_t30_150M/config.json": {
+          "bytes": 778,
+          "sha256": "1d199be41f696c75b64fa1810a076aa7d7e4b5c88d41c8019f1abcff83f01498"
+        },
+        "foldseek_t30_150M/special_tokens_map.json": {
+          "bytes": 125,
+          "sha256": "3aedcd4211c0d43aec4e607ff60a63255f3174ead795e997350f09a5f8cd9ee1"
+        },
+        "foldseek_t30_150M/tokenizer_config.json": {
+          "bytes": 40,
+          "sha256": "bfd8a81f4215e59174634eec71eea99aa1841d8692bdf5c60e9ecaa12904fde8"
+        },
+        "foldseek_t30_150M/vocab.txt": {
+          "bytes": 73,
+          "sha256": "93ea6d5ed2425b907a07364d4cf1339b1d06fe41847407fde023eb3ca3ed91a9"
+        }
+      }
+    },
+    "protrekSource": {
+      "directory": "src/ProTrek-t0",
+      "baseUrl": "https://raw.githubusercontent.com/westlake-repl/ProTrek/15709ccb51c3652b1cb1e8032c82e0fcdc25dc1e/",
+      "files": {
+        "LICENSE": {
+          "bytes": 1070,
+          "sha256": "2d1f9b2aed8e5bd531065b71e2ba4fae651d68c99bf521e4c315397aa8344286"
+        },
+        "model/ProTrek/protein_encoder.py": {
+          "bytes": 3685,
+          "sha256": "d43694972c437c3e48fee74544596a28bd8ba89a5c03b1e88ae26a5e51cc856f"
+        },
+        "model/ProTrek/protrek_trimodal_model.py": {
+          "bytes": 35638,
+          "sha256": "c0a9fdfd3828c5632f2f2959bbe4383cc2ac5c63d3a81c02304a26d0f7664b39"
+        },
+        "model/ProTrek/structure_encoder.py": {
+          "bytes": 3413,
+          "sha256": "2087d5e3786ded8eeffc7020a4cffcf46e5c0b16080002c6c1c52c3b2b8fc6c4"
+        },
+        "model/ProTrek/text_encoder.py": {
+          "bytes": 3121,
+          "sha256": "b7d35d6908f0028683b8941f49da23689f6f0e8a35440195e75c61a50266091a"
+        },
+        "model/abstract_model.py": {
+          "bytes": 14608,
+          "sha256": "ccfa24b676fd3912bd1a4ce54d24450e19daf546627a00098646f1169518db9f"
+        },
+        "model/model_interface.py": {
+          "bytes": 2936,
+          "sha256": "32c5ac99a30a28d68cb48367efa5e92681bc39f5c399a58b44ac87f6646241d5"
+        },
+        "utils/constants.py": {
+          "bytes": 2544,
+          "sha256": "8be7bf37c500c9e318bb881339ca65eed49df26d3b718714be40604328dc4d3e"
+        },
+        "utils/downloader.py": {
+          "bytes": 5752,
+          "sha256": "e3ed2af77407dc2f144c28c030751bc17f9c93293a7f4e31fd25df8cd62eb395"
+        },
+        "utils/faiss_index.py": {
+          "bytes": 3962,
+          "sha256": "7c81f77078c6792f03bf0ea47c10e314adf601b3183c266821eee91ccd8fed3a"
+        },
+        "utils/file_reader.py": {
+          "bytes": 2088,
+          "sha256": "152ef825fbb800925f341deb4f6033d33a7ccdd896cbe4be6f33ed6fa3c63399"
+        },
+        "utils/foldseek_util.py": {
+          "bytes": 4237,
+          "sha256": "6516da5083fd4fb61d5d2b26cb7018bff15b02efc279204824e88a26008a6d6c"
+        },
+        "utils/lr_scheduler.py": {
+          "bytes": 6600,
+          "sha256": "f1302e26768ccf5eeae70e7a5c95375c00590e4be641844bac1082d51fee1410"
+        },
+        "utils/mpr.py": {
+          "bytes": 15239,
+          "sha256": "a38a6964ec0f3464bbffca6d19a17ae8c2ff153572bdf0df3c0b00daa0c727ac"
+        },
+        "utils/server_tool.py": {
+          "bytes": 983,
+          "sha256": "d7c06844a2c517111b66037ce5c4f37f1420244b041a78560adcbdb30b2658af"
+        }
+      }
+    }
+  }
+}

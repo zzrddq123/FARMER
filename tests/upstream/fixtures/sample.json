@@ -1,0 +1,9 @@
+{
+  "schema": "farmer.standard-sample.v1",
+  "sequenceSha256": "3340d642313dfbaf42f6db7da2779648b4bcc61126fd7fd74406085d1bbe1d56",
+  "top20AccessionSetSha256": {
+    "esm2": "d2bbbebd2120a5902f1a854c83f9b8c8cadb7a8d7b6c6ecffc6b5500d80040c2",
+    "esmc": "2241915c31efa5464ad7a2f8bada431183af277743bd81894921c903a83943c4",
+    "protrek": "0c422cdb5bae1e5bf7500c98b5b0c50bf658a93ac94fe166c9b678bc4dc4943c"
+  }
+}
